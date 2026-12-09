@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1B365D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>نظام متابعة الأعمال والمشاريع — مصانع الدلتا للصلب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-light: #2C4D75;
+      --bg: #F3F6FA;
+      --card: #FFFFFF;
+      --border: #D9E2EC;
+      --text: #102A43;
+      --muted: #627D98;
+      --green-bg: #E6F4EA;
+      --green-txt: #137333;
+      --blue-bg: #E8F0FE;
+      --blue-txt: #1967D2;
+      --red-bg: #FCE8E6;
+      --red-txt: #C5221F;
+      --gray-bg: #F1F3F4;
+      --gray-txt: #5F6368;
+      --amber-bg: #FEF7E0;
+      --amber-txt: #B06000;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Top Navbar */
+    .navbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .brand-title p {
+      margin: 0;
+      font-size: 12px;
+      color: #D9E2EC;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .sync-dot.syncing { background: #FACC15; animation: pulse 1s infinite; }
+    .sync-dot.offline { background: #F87171; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-success { background: #137333; color: #fff; }
+    .btn-success:hover { background: #0f5c28; }
+    .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-light:hover { background: rgba(255,255,255,0.28); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #F0F4F8; }
+    .btn-danger { background: var(--red-bg); color: var(--red-txt); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Login View */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #102A43 0%, #1B365D 60%, #2C4D75 100%);
+    }
+
+    .login-card {
+      background: #fff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .login-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .login-card h2 {
+      margin: 0 0 4px;
+      text-align: center;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .login-card p.sub {
+      margin: 0 0 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27,54,93,0.1);
+    }
+
+    .alert-error {
+      background: var(--red-bg);
+      color: var(--red-txt);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .quick-accounts {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .quick-accounts summary {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+
+    .quick-chip {
+      background: #F0F4F8;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .quick-chip:hover { background: #E2E8F0; }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .section-header p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Years Grid (2026 - 2030) */
+    .years-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .year-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(16,42,67,0.04);
+    }
+
+    .year-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy);
+      box-shadow: 0 10px 22px rgba(27,54,93,0.12);
+    }
+
+    .year-card .yr-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .year-card .yr-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--blue-bg);
+      color: var(--blue-txt);
+      font-weight: 700;
+    }
+
+    .progress-bar-wrap {
+      background: #E2E8F0;
+      height: 8px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-bar-fill {
+      background: var(--navy);
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+
+    /* Months Grid */
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+
+    .month-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .month-card:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(27,54,93,0.1);
+    }
+
+    .month-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .month-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .month-count {
+      background: #F0F4F8;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+    }
+
+    .month-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi-box .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-box .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    /* Filters Bar */
+    .filters-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filters-bar input,
+    .filters-bar select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      min-width: 170px;
+    }
+
+    /* Data Table */
+    .table-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 12px 10px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    tbody tr:hover {
+      background: #EEF4FA;
+    }
+
+    td.text-right {
+      text-align: right;
+    }
+
+    .badge-status {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .st-done { background: var(--green-bg); color: var(--green-txt); }
+    .st-progress { background: var(--blue-bg); color: var(--blue-txt); }
+    .st-notdone { background: var(--red-bg); color: var(--red-txt); }
+    .st-notstarted { background: var(--gray-bg); color: var(--gray-txt); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16,42,67,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 650px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .navbar { padding: 12px; }
+    }
+
+    /* Print Header & Footer (Visible only in Print) */
+    .print-only { display: none; }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+      body {
+        background: #fff !important;
+      }
+      .navbar, .no-print, .filters-bar, .btn {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-banner {
+        border: 2px solid var(--navy);
+        border-radius: 8px;
+        padding: 10px 16px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .table-card {
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+      }
+      table {
+        min-width: 100%;
+        font-size: 11px;
+      }
+      thead th {
+        background: #1B365D !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .badge-status {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-signatures {
+        margin-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 30px;
+        font-weight: 700;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== 1. LOGIN SCREEN ==================== -->
+<div id="view-login" class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">دلتا</div>
+    <h2>مصانع الدلتا للصلب</h2>
+    <p class="sub">نظام متابعة الأعمال والمشاريع والتنفيذ</p>
+
+    <div id="login-error" class="alert-error hidden"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label>اسم المستخدم</label>
+        <input type="text" id="login-username" class="form-control" placeholder="أدخل اسم المستخدم..." required />
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <input type="password" id="login-password" class="form-control" placeholder="••••" required />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px; font-size:15px;">
+        تسجيل الدخول
+      </button>
+    </form>
+
+    <details class="quick-accounts">
+      <summary>عرض حسابات الدخول السريع للتجربة (كلمة المرور: 1234)</summary>
+      <div class="quick-list" id="quick-users-list"></div>
+    </details>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="app-shell" class="hidden">
+  <header class="navbar no-print">
+    <div class="navbar-brand">
+      <div class="brand-badge">دلتا</div>
+      <div class="brand-title">
+        <h1>متابعة الأعمال والمشاريع</h1>
+        <p id="current-user-label">مرحباً</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="sync-pill" title="حالة الاتصال بملف Google Sheets">
+        <span id="sync-dot" class="sync-dot"></span>
+        <span id="sync-text">متصل بالسحابة</span>
+      </div>
+      <button class="btn btn-light btn-sm" onclick="syncFromCloud(true)">🔄 تحديث</button>
+      <button id="btn-users-admin" class="btn btn-light btn-sm hidden" onclick="openUsersModal()">👥 المستخدمون</button>
+      <button class="btn btn-danger btn-sm" onclick="logout()">خروج</button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. YEARS SCREEN (2026 - 2030) ==================== -->
+  <main id="view-years" class="container hidden">
+    <div class="section-header">
+      <div>
+        <h2>اختر السنة للمتابعة (2026 — 2030)</h2>
+        <p>اضغط على السنة لعرض الشهور والمهام المسجلة وفق صلاحياتك</p>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="overall-kpis"></div>
+    <div class="years-grid" id="years-grid"></div>
+  </main>
+
+  <!-- ==================== 3. MONTHS SCREEN ==================== -->
+  <main id="view-months" class="container hidden">
+    <div class="section-header">
+      <div>
+        <h2 id="months-view-title">شهور عام 2026</h2>
+        <p>اختر الشهر لفتح جدول المتابعة والطباعة</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="showYearsView()">⬅ العودة للسنوات</button>
+      </div>
+    </div>
+
+    <div class="months-grid" id="months-grid"></div>
+  </main>
+
+  <!-- ==================== 4. MONTH TASKS & PRINT SCREEN ==================== -->
+  <main id="view-tasks" class="container hidden">
+    <!-- Print Header -->
+    <div class="print-only">
+      <div class="print-banner">
+        <div>
+          <strong style="font-size:16px; color:#1B365D;">شركة مصانع الدلتا للصلب — إدارة المتابعة</strong><br/>
+          <span id="print-subtitle" style="font-size:13px;">تقرير متابعة الأعمال والمشاريع</span>
+        </div>
+        <div style="text-align:left; font-size:12px;">
+          <div>تاريخ الطباعة: <span id="print-date"></span></div>
+          <div>المستخدم: <span id="print-user"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header no-print">
+      <div>
+        <h2 id="tasks-view-title">مهام شهر يناير 2026</h2>
+        <p id="tasks-view-sub">إجمالي المهام المعروضة وفق الصلاحيات</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="showMonthsView(selectedYear)">⬅ العودة للشهور</button>
+        <button id="btn-add-task" class="btn btn-primary" onclick="openTaskModal()">+ إضافة مهمة جديدة</button>
+        <button class="btn btn-success" onclick="printMonthReport()">🖨️ طباعة تقرير الشهر</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="month-kpis"></div>
+
+    <div class="filters-bar no-print">
+      <input type="text" id="filter-search" placeholder="🔍 بحث باسم المهمة أو المسؤول..." oninput="renderTasksTable()" />
+      <select id="filter-sector" onchange="renderTasksTable()">
+        <option value="">كل القطاعات والإدارات</option>
+      </select>
+      <select id="filter-status" onchange="renderTasksTable()">
+        <option value="">كل الحالات</option>
+        <option value="لم يبدأ">لم يبدأ</option>
+        <option value="قيد التنفيذ">قيد التنفيذ</option>
+        <option value="لم ينفذ">لم ينفذ</option>
+        <option value="مكتمل">مكتمل</option>
+      </select>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:45px;">م</th>
+            <th>اسم المهمة / المشروع</th>
+            <th>القطاع / الإدارة / الورشة</th>
+            <th>المسؤول عن التنفيذ</th>
+            <th>تاريخ البدء</th>
+            <th>تاريخ التسليم المخطط</th>
+            <th>الحالة</th>
+            <th>نسبة الإنجاز</th>
+            <th>تاريخ الإغلاق الفعلي</th>
+            <th>وصف الحالة / المعوقات</th>
+            <th class="no-print" style="width:110px;">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="print-only">
+      <div class="print-signatures">
+        <div>إعداد: إدارة المتابعة</div>
+        <div>يعتمد: رئيس القطاع المختص</div>
+        <div>العضو المنتدب التنفيذي</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== TASK ADD / EDIT MODAL ==================== -->
+<div id="task-modal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="task-modal-title">إضافة مهمة جديدة</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeTaskModal()">✕</button>
+    </div>
+
+    <form id="task-form">
+      <input type="hidden" id="task-id" />
+      <div class="form-group">
+        <label>اسم المهمة / المشروع *</label>
+        <input type="text" id="task-title" class="form-control" required />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>القطاع / الإدارة / الورشة *</label>
+          <select id="task-sector" class="form-control" required onchange="onSectorChange()"></select>
+        </div>
+        <div class="form-group">
+          <label>المسؤول عن التنفيذ (تلقائي)</label>
+          <input type="text" id="task-manager" class="form-control" readonly style="background:#F0F4F8; font-weight:700;" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>السنة *</label>
+          <select id="task-year" class="form-control" required>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الشهر *</label>
+          <select id="task-month" class="form-control" required></select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>تاريخ البدء</label>
+          <input type="date" id="task-start" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>تاريخ التسليم المخطط</label>
+          <input type="date" id="task-due" class="form-control" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>الحالة *</label>
+          <select id="task-status" class="form-control" required onchange="onStatusChange()">
+            <option value="لم يبدأ">لم يبدأ</option>
+            <option value="قيد التنفيذ">قيد التنفيذ</option>
+            <option value="لم ينفذ">لم ينفذ</option>
+            <option value="مكتمل">مكتمل</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>نسبة الإنجاز (%)</label>
+          <input type="number" id="task-progress" class="form-control" min="0" max="100" value="0" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>تاريخ الإغلاق الفعلي</label>
+          <input type="date" id="task-close" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label>وصف الحالة / المعوقات</label>
+          <input type="text" id="task-notes" class="form-control" placeholder="ملاحظات أو أسباب التأخير..." />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="closeTaskModal()">إلغاء</button>
+        <button type="submit" class="btn btn-primary">💾 حفظ ومزامنة</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== USERS & PASSWORDS ADMIN MODAL ==================== -->
+<div id="users-modal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:760px;">
+    <div class="modal-header">
+      <h3>إدارة المستخدمين وكلمات المرور</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeUsersModal()">✕</button>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-top:0;">
+      يمكنك تعديل كلمات المرور لأي مستخدم. مهام "ادارة التمويل والتحصيل" متاحة فقط لـ: ادارة المتابعة، مهندسة منال، وأستاذة سمر.
+    </p>
+    <div style="overflow-x:auto;">
+      <table style="min-width:600px;">
+        <thead>
+          <tr>
+            <th>اسم المستخدم</th>
+            <th>القطاع / الصلاحية</th>
+            <th>كلمة المرور</th>
+            <th>تعديل</th>
+          </tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== CLOUD DATABASE URL ====================
+  const CLOUD_URL = "https://script.google.com/macros/s/AKfycbxo9dxwYE036hHUCBj5m74u7tinA-osVwlKJq1hCLUs_2RLqYYyzPtPcBWIKfmSUd32/exec";
+
+  // ==================== MASTER DATA ====================
+  const YEARS = ["2026", "2027", "2028", "2029", "2030"];
+  const MONTHS = [
+    "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+    "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+  ];
+
+  const SECTORS_MAP = [
+    { sector: "القطاع التجاري", manager: "أستاذ تامر فتحي" },
+    { sector: "قطاع سلاسل الامداد", manager: "أستاذ سامح" },
+    { sector: "ادارة تكنولوجيا المعلومات", manager: "أستاذ مجدي" },
+    { sector: "ادارة المراجعة", manager: "أستاذ شريف" },
+    { sector: "ادارة التمويل والتحصيل", manager: "أستاذة سمر" },
+    { sector: "القطاع المالي", manager: "أستاذ محمود بيومي" },
+    { sector: "ادارة الحسابات", manager: "أستاذ خالد" },
+    { sector: "ادارة التكاليف", manager: "أستاذة هبة" },
+    { sector: "قطاع الجودة", manager: "المهندس نبيل هنداوي" },
+    { sector: "قطاع العمليات", manager: "المهندس محمد نصار" },
+    { sector: "قطاع الانتاج", manager: "مهندس عماد" },
+    { sector: "قطاع الامن", manager: "اللواء خالد سعد" },
+    { sector: "القطاع الاداري", manager: "استاذ احمد عمر" },
+    { sector: "ادارة الشئون القانونية", manager: "استاذة وفاء" },
+    { sector: "المخازن", manager: "أستاذ هاني" },
+    { sector: "ورشة الصيانة الكهربائية", manager: "مهندس محمد الهنداوي" },
+    { sector: "ورشة الصيانة الميكانيكية", manager: "مهندس علي" },
+    { sector: "ورشة البلوف", manager: "مهندس خالد عبد القادر" },
+    { sector: "مكتب ادارة العضو المنتدب التنفيذي", manager: "مهندسة منال" }
+  ];
+
+  const FINANCE_ALLOWED_USERS = ["ادارة المتابعة", "مهندسة منال", "أستاذة سمر"];
+
+  const DEFAULT_USERS = [
+    { username: "ادارة المتابعة", password: "1234", role: "ALL", sector: "جميع القطاعات والإدارات", canEdit: true },
+    { username: "مهندسة منال", password: "1234", role: "ALL", sector: "مكتب ادارة العضو المنتدب التنفيذي (الكل)", canEdit: true },
+    { username: "أستاذة سمر", password: "1234", role: "SECTOR", sector: "ادارة التمويل والتحصيل", canEdit: true },
+    { username: "أستاذ تامر فتحي", password: "1234", role: "SECTOR", sector: "القطاع التجاري", canEdit: true },
+    { username: "أستاذ سامح", password: "1234", role: "SECTOR", sector: "قطاع سلاسل الامداد", canEdit: true },
+    { username: "أستاذ مجدي", password: "1234", role: "SECTOR", sector: "ادارة تكنولوجيا المعلومات", canEdit: true },
+    { username: "أستاذ شريف", password: "1234", role: "SECTOR", sector: "ادارة المراجعة", canEdit: true },
+    { username: "أستاذ محمود بيومي", password: "1234", role: "SECTOR", sector: "القطاع المالي", canEdit: true },
+    { username: "أستاذ خالد", password: "1234", role: "SECTOR", sector: "ادارة الحسابات", canEdit: true },
+    { username: "أستاذة هبة", password: "1234", role: "SECTOR", sector: "ادارة التكاليف", canEdit: true },
+    { username: "المهندس نبيل هنداوي", password: "1234", role: "SECTOR", sector: "قطاع الجودة", canEdit: true },
+    { username: "المهندس محمد نصار", password: "1234", role: "SECTOR", sector: "قطاع العمليات", canEdit: true },
+    { username: "مهندس عماد", password: "1234", role: "SECTOR", sector: "قطاع الانتاج", canEdit: true },
+    { username: "اللواء خالد سعد", password: "1234", role: "SECTOR", sector: "قطاع الامن", canEdit: true },
+    { username: "استاذ احمد عمر", password: "1234", role: "SECTOR", sector: "القطاع الاداري", canEdit: true },
+    { username: "استاذة وفاء", password: "1234", role: "SECTOR", sector: "ادارة الشئون القانونية", canEdit: true },
+    { username: "أستاذ هاني", password: "1234", role: "SECTOR", sector: "المخازن", canEdit: true },
+    { username: "مهندس محمد الهنداوي", password: "1234", role: "SECTOR", sector: "ورشة الصيانة الكهربائية", canEdit: true },
+    { username: "مهندس علي", password: "1234", role: "SECTOR", sector: "ورشة الصيانة الميكانيكية", canEdit: true },
+    { username: "مهندس خالد عبد القادر", password: "1234", role: "SECTOR", sector: "ورشة البلوف", canEdit: true }
+  ];
+
+  const INITIAL_SAMPLE_TASKS = [
+    {
+      id: "TSK-001",
+      title: "حصر وتحديث موقف العقود الجارية مع الجهات الحكومية",
+      sector: "القطاع التجاري",
+      manager: "أستاذ تامر فتحي",
+      startDate: "2026-12-01",
+      dueDate: "2026-12-10",
+      status: "قيد التنفيذ",
+      progress: 70,
+      closeDate: "",
+      notes: "في انتظار مطابقة مستخلصات التوريد",
+      month: "ديسمبر",
+      year: "2026"
+    },
+    {
+      id: "TSK-002",
+      title: "ربط تقارير الإنتاج اليومية بقاعدة البيانات المركزية",
+      sector: "ادارة تكنولوجيا المعلومات",
+      manager: "أستاذ مجدي",
+      startDate: "2026-12-05",
+      dueDate: "2026-12-18",
+      status: "لم يبدأ",
+      progress: 0,
+      closeDate: "",
+      notes: "-",
+      month: "ديسمبر",
+      year: "2026"
+    },
+    {
+      id: "TSK-003",
+      title: "جرد ومطابقة أرصدة خامات الخردة والسبائك بالمخازن",
+      sector: "المخازن",
+      manager: "أستاذ هاني",
+      startDate: "2026-11-25",
+      dueDate: "2026-11-30",
+      status: "مكتمل",
+      progress: 100,
+      closeDate: "2026-11-30",
+      notes: "تم التسليم في الموعد المحدد",
+      month: "نوفمبر",
+      year: "2026"
+    },
+    {
+      id: "TSK-004",
+      title: "عمرة وصيانة لوحات التحكم الرئيسية لأفران الصهر",
+      sector: "ورشة الصيانة الكهربائية",
+      manager: "مهندس محمد الهنداوي",
+      startDate: "2026-11-20",
+      dueDate: "2026-12-05",
+      status: "لم ينفذ",
+      progress: 45,
+      closeDate: "",
+      notes: "تأخر وصول قطع الغيار المستوردة",
+      month: "ديسمبر",
+      year: "2026"
+    },
+    {
+      id: "TSK-005",
+      title: "اختبار ومعايرة بلوف خطوط الهواء والغاز بالورش",
+      sector: "ورشة البلوف",
+      manager: "مهندس خالد عبد القادر",
+      startDate: "2026-12-02",
+      dueDate: "2026-12-22",
+      status: "قيد التنفيذ",
+      progress: 35,
+      closeDate: "",
+      notes: "-",
+      month: "ديسمبر",
+      year: "2026"
+    }
+  ];
+
+  // ==================== STATE ====================
+  let users = JSON.parse(localStorage.getItem("delta_users_v1")) || DEFAULT_USERS;
+  let allTasks = JSON.parse(localStorage.getItem("delta_tasks_v1")) || INITIAL_SAMPLE_TASKS;
+  let currentUser = null;
+  let selectedYear = "2026";
+  let selectedMonth = "ديسمبر";
+  let syncTimer = null;
+
+  // ==================== INIT ====================
+  window.addEventListener("DOMContentLoaded", () => {
+    populateQuickUsers();
+    populateDropdowns();
+    // Background non-blocking sync on startup
+    syncFromCloud(false);
+  });
+
+  function populateQuickUsers() {
+    const container = document.getElementById("quick-users-list");
+    container.innerHTML = users.map(u =>
+      `<span class="quick-chip" onclick="fillLogin('${u.username}')">${u.username}</span>`
+    ).join("");
+  }
+
+  function fillLogin(username) {
+    document.getElementById("login-username").value = username;
+    const u = users.find(x => x.username === username);
+    document.getElementById("login-password").value = u ? u.password : "1234";
+  }
+
+  function populateDropdowns() {
+    const monthSel = document.getElementById("task-month");
+    monthSel.innerHTML = MONTHS.map(m => `<option value="${m}">${m}</option>`).join("");
+  }
+
+  // ==================== AUTH & PERMISSIONS ====================
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const uname = document.getElementById("login-username").value.trim();
+    const pass = document.getElementById("login-password").value.trim();
+    const errBox = document.getElementById("login-error");
+
+    const found = users.find(u => u.username === uname && u.password === pass);
+    if (!found) {
+      errBox.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
+      errBox.classList.remove("hidden");
+      return;
+    }
+
+    errBox.classList.add("hidden");
+    currentUser = found;
+    document.getElementById("view-login").classList.add("hidden");
+    document.getElementById("app-shell").classList.remove("hidden");
+
+    document.getElementById("current-user-label").textContent = `${found.username} — ${found.sector}`;
+
+    if (found.username === "ادارة المتابعة" || found.username === "مهندسة منال") {
+      document.getElementById("btn-users-admin").classList.remove("hidden");
+    } else {
+      document.getElementById("btn-users-admin").classList.add("hidden");
+    }
+
+    setupUserSectorOptions();
+    showYearsView();
+    syncFromCloud(false);
+
+    if (syncTimer) clearInterval(syncTimer);
+    syncTimer = setInterval(() => syncFromCloud(false), 20000);
+  });
+
+  function logout() {
+    currentUser = null;
+    if (syncTimer) clearInterval(syncTimer);
+    document.getElementById("app-shell").classList.add("hidden");
+    document.getElementById("view-login").classList.remove("hidden");
+    document.getElementById("login-password").value = "";
+  }
+
+  function canSeeFinance() {
+    if (!currentUser) return false;
+    return FINANCE_ALLOWED_USERS.includes(currentUser.username);
+  }
+
+  function getVisibleTasks() {
+    if (!currentUser) return [];
+    return allTasks.filter(t => {
+      // Enforce strict 3-person access for "ادارة التمويل والتحصيل"
+      if (t.sector === "ادارة التمويل والتحصيل" && !canSeeFinance()) {
+        return false;
+      }
+      if (currentUser.role === "ALL") {
+        return true;
+      }
+      return t.sector === currentUser.sector;
+    });
+  }
+
+  function getAllowedSectorsForUser() {
+    if (!currentUser) return [];
+    if (currentUser.role === "ALL") {
+      return SECTORS_MAP.filter(s => {
+        if (s.sector === "ادارة التمويل والتحصيل" && !canSeeFinance()) return false;
+        return true;
+      });
+    }
+    return SECTORS_MAP.filter(s => s.sector === currentUser.sector);
+  }
+
+  function setupUserSectorOptions() {
+    const allowed = getAllowedSectorsForUser();
+    const filterSel = document.getElementById("filter-sector");
+    const taskSel = document.getElementById("task-sector");
+
+    filterSel.innerHTML = `<option value="">كل القطاعات المتاحة</option>` +
+      allowed.map(s => `<option value="${s.sector}">${s.sector}</option>`).join("");
+
+    taskSel.innerHTML = allowed.map(s => `<option value="${s.sector}">${s.sector}</option>`).join("");
+  }
+
+  // ==================== CLOUD SYNC (NON-BLOCKING) ====================
+  function setSyncState(state, text) {
+    const dot = document.getElementById("sync-dot");
+    const lbl = document.getElementById("sync-text");
+    dot.className = "sync-dot" + (state === "syncing" ? " syncing" : state === "offline" ? " offline" : "");
+    lbl.textContent = text;
+  }
+
+  async function syncFromCloud(showAlert) {
+    if (!CLOUD_URL) return;
+    setSyncState("syncing", "جاري التحديث...");
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(`${CLOUD_URL}?action=getAll&t=${Date.now()}`, {
+        method: "GET",
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      const json = await res.json();
+      if (json && json.status === "success" && Array.isArray(json.tasks)) {
+        if (json.tasks.length > 0) {
+          allTasks = json.tasks.map(t => ({
+            ...t,
+            progress: Number(t.progress) <= 1 && Number(t.progress) > 0 && String(t.progress).includes(".")
+              ? Math.round(Number(t.progress) * 100)
+              : Number(t.progress || 0),
+            year: String(t.year || "2026")
+          }));
+          localStorage.setItem("delta_tasks_v1", JSON.stringify(allTasks));
+        } else if (allTasks.length > 0) {
+          // Push initial sample tasks to empty sheet
+          await pushToCloud();
+        }
+        setSyncState("online", "متصل بالسحابة");
+        refreshCurrentView();
+      } else {
+        setSyncState("online", "متصل بالسحابة");
+      }
+    } catch (err) {
+      setSyncState("offline", "وضع محلي (أوفلاين)");
+      if (showAlert) {
+        alert("تعذر الاتصال بالسحابة حالياً، البيانات محفوظة محلياً وستتم مزامنتها عند توفر الإنترنت.");
+      }
+    }
+  }
+
+  async function pushToCloud() {
+    localStorage.setItem("delta_tasks_v1", JSON.stringify(allTasks));
+    if (!CLOUD_URL) return;
+    setSyncState("syncing", "جاري الحفظ...");
+    try {
+      await fetch(CLOUD_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "saveAll",
+          payload: { tasks: allTasks }
+        })
+      });
+      setSyncState("online", "تم الحفظ سحابياً ✓");
+    } catch (err) {
+      setSyncState("offline", "حفظ محلي");
+    }
+  }
+
+  function refreshCurrentView() {
+    if (!document.getElementById("view-years").classList.contains("hidden")) {
+      renderYearsView();
+    } else if (!document.getElementById("view-months").classList.contains("hidden")) {
+      renderMonthsView();
+    } else if (!document.getElementById("view-tasks").classList.contains("hidden")) {
+      renderTasksTable();
+    }
+  }
+
+  // ==================== NAVIGATION VIEWS ====================
+  function hideAllViews() {
+    document.getElementById("view-years").classList.add("hidden");
+    document.getElementById("view-months").classList.add("hidden");
+    document.getElementById("view-tasks").classList.add("hidden");
+  }
+
+  function showYearsView() {
+    hideAllViews();
+    document.getElementById("view-years").classList.remove("hidden");
+    renderYearsView();
+  }
+
+  function renderYearsView() {
+    const visible = getVisibleTasks();
+    const total = visible.length;
+    const done = visible.filter(t => t.status === "مكتمل").length;
+    const inProg = visible.filter(t => t.status === "قيد التنفيذ").length;
+    const notDone = visible.filter(t => t.status === "لم ينفذ").length;
+    const avgProg = total ? Math.round(visible.reduce((acc, t) => acc + Number(t.progress || 0), 0) / total) : 0;
+
+    document.getElementById("overall-kpis").innerHTML = `
+      <div class="kpi-box"><div class="lbl">إجمالي المهام (2026-2030)</div><div class="val">${total}</div></div>
+      <div class="kpi-box"><div class="lbl">مكتمل</div><div class="val" style="color:var(--green-txt)">${done}</div></div>
+      <div class="kpi-box"><div class="lbl">قيد التنفيذ</div><div class="val" style="color:var(--blue-txt)">${inProg}</div></div>
+      <div class="kpi-box"><div class="lbl">لم ينفذ</div><div class="val" style="color:var(--red-txt)">${notDone}</div></div>
+      <div class="kpi-box"><div class="lbl">متوسط الإنجاز العام</div><div class="val">${avgProg}%</div></div>
+    `;
+
+    const grid = document.getElementById("years-grid");
+    grid.innerHTML = YEARS.map(yr => {
+      const yrTasks = visible.filter(t => String(t.year) === yr);
+      const yrCount = yrTasks.length;
+      const yrDone = yrTasks.filter(t => t.status === "مكتمل").length;
+      const yrAvg = yrCount ? Math.round(yrTasks.reduce((a, b) => a + Number(b.progress || 0), 0) / yrCount) : 0;
+
+      return `
+        <div class="year-card" onclick="showMonthsView('${yr}')">
+          <div class="yr-num">
+            <span>${yr}</span>
+            <span class="yr-badge">${yrCount} مهمة</span>
+          </div>
+          <div style="font-size:13px; color:var(--muted);">
+            المكتمل: <strong style="color:var(--green-txt)">${yrDone}</strong> من ${yrCount}
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${yrAvg}%"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:var(--navy);">
+            <span>نسبة الإنجاز</span>
+            <span>${yrAvg}%</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function showMonthsView(yr) {
+    selectedYear = yr;
+    hideAllViews();
+    document.getElementById("view-months").classList.remove("hidden");
+    document.getElementById("months-view-title").textContent = `شهور عام ${selectedYear}`;
+    renderMonthsView();
+  }
+
+  function renderMonthsView() {
+    const visible = getVisibleTasks().filter(t => String(t.year) === selectedYear);
+    const grid = document.getElementById("months-grid");
+
+    grid.innerHTML = MONTHS.map(m => {
+      const mTasks = visible.filter(t => t.month === m);
+      const cnt = mTasks.length;
+      const done = mTasks.filter(t => t.status === "مكتمل").length;
+      const avg = cnt ? Math.round(mTasks.reduce((a, b) => a + Number(b.progress || 0), 0) / cnt) : 0;
+
+      return `
+        <div class="month-card" onclick="showTasksView('${m}')">
+          <div class="month-top">
+            <span class="month-name">${m}</span>
+            <span class="month-count">${cnt} مهام</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${avg}%"></div>
+          </div>
+          <div class="month-stats">
+            <span>مكتمل: <strong>${done}</strong></span>
+            <span>الإنجاز: <strong>${avg}%</strong></span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function showTasksView(monthName) {
+    selectedMonth = monthName;
+    hideAllViews();
+    document.getElementById("view-tasks").classList.remove("hidden");
+    document.getElementById("tasks-view-title").textContent = `متابعة أعمال شهر ${selectedMonth} ${selectedYear}`;
+    renderTasksTable();
+  }
+
+  function renderTasksTable() {
+    const search = document.getElementById("filter-search").value.trim().toLowerCase();
+    const secFilter = document.getElementById("filter-sector").value;
+    const stFilter = document.getElementById("filter-status").value;
+
+    const baseTasks = getVisibleTasks().filter(t => String(t.year) === selectedYear && t.month === selectedMonth);
+
+    // Update KPIs for selected month
+    const total = baseTasks.length;
+    const done = baseTasks.filter(t => t.status === "مكتمل").length;
+    const inProg = baseTasks.filter(t => t.status === "قيد التنفيذ").length;
+    const notDone = baseTasks.filter(t => t.status === "لم ينفذ").length;
+    const avg = total ? Math.round(baseTasks.reduce((a, b) => a + Number(b.progress || 0), 0) / total) : 0;
+
+    document.getElementById("month-kpis").innerHTML = `
+      <div class="kpi-box"><div class="lbl">مهام الشهر</div><div class="val">${total}</div></div>
+      <div class="kpi-box"><div class="lbl">مكتمل</div><div class="val" style="color:var(--green-txt)">${done}</div></div>
+      <div class="kpi-box"><div class="lbl">قيد التنفيذ</div><div class="val" style="color:var(--blue-txt)">${inProg}</div></div>
+      <div class="kpi-box"><div class="lbl">لم ينفذ</div><div class="val" style="color:var(--red-txt)">${notDone}</div></div>
+      <div class="kpi-box"><div class="lbl">متوسط الإنجاز</div><div class="val">${avg}%</div></div>
+    `;
+
+    const filtered = baseTasks.filter(t => {
+      if (secFilter && t.sector !== secFilter) return false;
+      if (stFilter && t.status !== stFilter) return false;
+      if (search && !`${t.title} ${t.manager} ${t.notes}`.toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    const tbody = document.getElementById("tasks-tbody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="11" style="padding:28px; color:var(--muted); font-weight:700;">لا توجد مهام مسجلة في شهر ${selectedMonth} ${selectedYear} حتى الآن. اضغط "+ إضافة مهمة جديدة" للبدء.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((t, i) => {
+      const stClass = t.status === "مكتمل" ? "st-done"
+        : t.status === "قيد التنفيذ" ? "st-progress"
+        : t.status === "لم ينفذ" ? "st-notdone"
+        : "st-notstarted";
+
+      return `
+        <tr>
+          <td><strong>${i + 1}</strong></td>
+          <td class="text-right"><strong>${escapeHtml(t.title)}</strong></td>
+          <td>${escapeHtml(t.sector)}</td>
+          <td><strong>${escapeHtml(t.manager)}</strong></td>
+          <td>${t.startDate || "-"}</td>
+          <td>${t.dueDate || "-"}</td>
+          <td><span class="badge-status ${stClass}">${escapeHtml(t.status)}</span></td>
+          <td><strong>${t.progress || 0}%</strong></td>
+          <td>${t.closeDate || "-"}</td>
+          <td class="text-right">${escapeHtml(t.notes || "-")}</td>
+          <td class="no-print">
+            <button class="btn btn-outline btn-sm" onclick="editTask('${t.id}')">تعديل</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">حذف</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // ==================== TASK MODAL ====================
+  function openTaskModal() {
+    document.getElementById("task-modal-title").textContent = "إضافة مهمة جديدة";
+    document.getElementById("task-form").reset();
+    document.getElementById("task-id").value = "";
+    document.getElementById("task-year").value = selectedYear;
+    document.getElementById("task-month").value = selectedMonth;
+    document.getElementById("task-progress").value = 0;
+
+    const allowed = getAllowedSectorsForUser();
+    if (allowed.length > 0) {
+      document.getElementById("task-sector").value = allowed[0].sector;
+      onSectorChange();
+    }
+
+    document.getElementById("task-modal").classList.remove("hidden");
+  }
+
+  function editTask(id) {
+    const t = allTasks.find(x => x.id === id);
+    if (!t) return;
+
+    document.getElementById("task-modal-title").textContent = "تعديل بيانات المهمة";
+    document.getElementById("task-id").value = t.id;
+    document.getElementById("task-title").value = t.title;
+    document.getElementById("task-sector").value = t.sector;
+    document.getElementById("task-manager").value = t.manager;
+    document.getElementById("task-year").value = String(t.year || selectedYear);
+    document.getElementById("task-month").value = t.month || selectedMonth;
+    document.getElementById("task-start").value = t.startDate || "";
+    document.getElementById("task-due").value = t.dueDate || "";
+    document.getElementById("task-status").value = t.status;
+    document.getElementById("task-progress").value = t.progress || 0;
+    document.getElementById("task-close").value = t.closeDate || "";
+    document.getElementById("task-notes").value = t.notes || "";
+
+    document.getElementById("task-modal").classList.remove("hidden");
+  }
+
+  function closeTaskModal() {
+    document.getElementById("task-modal").classList.add("hidden");
+  }
+
+  function onSectorChange() {
+    const sec = document.getElementById("task-sector").value;
+    const found = SECTORS_MAP.find(s => s.sector === sec);
+    document.getElementById("task-manager").value = found ? found.manager : "";
+  }
+
+  function onStatusChange() {
+    const st = document.getElementById("task-status").value;
+    if (st === "مكتمل") {
+      document.getElementById("task-progress").value = 100;
+      if (!document.getElementById("task-close").value) {
+        document.getElementById("task-close").value = new Date().toISOString().slice(0, 10);
+      }
+    } else if (st === "لم يبدأ") {
+      document.getElementById("task-progress").value = 0;
+    }
+  }
+
+  document.getElementById("task-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const existingId = document.getElementById("task-id").value;
+    const taskObj = {
+      id: existingId || "TSK-" + Date.now().toString().slice(-6),
+      title: document.getElementById("task-title").value.trim(),
+      sector: document.getElementById("task-sector").value,
+      manager: document.getElementById("task-manager").value,
+      year: document.getElementById("task-year").value,
+      month: document.getElementById("task-month").value,
+      startDate: document.getElementById("task-start").value,
+      dueDate: document.getElementById("task-due").value,
+      status: document.getElementById("task-status").value,
+      progress: Number(document.getElementById("task-progress").value || 0),
+      closeDate: document.getElementById("task-close").value,
+      notes: document.getElementById("task-notes").value.trim() || "-"
+    };
+
+    if (existingId) {
+      const idx = allTasks.findIndex(x => x.id === existingId);
+      if (idx !== -1) allTasks[idx] = taskObj;
+    } else {
+      allTasks.push(taskObj);
+    }
+
+    closeTaskModal();
+    selectedYear = taskObj.year;
+    selectedMonth = taskObj.month;
+    document.getElementById("tasks-view-title").textContent = `متابعة أعمال شهر ${selectedMonth} ${selectedYear}`;
+    renderTasksTable();
+    await pushToCloud();
+  });
+
+  async function deleteTask(id) {
+    if (!confirm("هل أنت متأكد من حذف هذه المهمة؟")) return;
+    allTasks = allTasks.filter(x => x.id !== id);
+    renderTasksTable();
+    await pushToCloud();
+  }
+
+  // ==================== PRINT REPORT ====================
+  function printMonthReport() {
+    document.getElementById("print-subtitle").textContent = `تقرير متابعة الأعمال — شهر ${selectedMonth} عام ${selectedYear}`;
+    document.getElementById("print-date").textContent = new Date().toLocaleDateString("ar-EG");
+    document.getElementById("print-user").textContent = currentUser ? currentUser.username : "";
+    window.print();
+  }
+
+  // ==================== ADMIN USERS MODAL ====================
+  function openUsersModal() {
+    const tbody = document.getElementById("users-tbody");
+    tbody.innerHTML = users.map((u, idx) => `
+      <tr>
+        <td class="text-right"><strong>${escapeHtml(u.username)}</strong></td>
+        <td class="text-right">${escapeHtml(u.sector)}</td>
+        <td><input type="text" id="pwd-input-${idx}" value="${escapeHtml(u.password)}" class="form-control" style="padding:4px 8px; width:110px; text-align:center;" /></td>
+        <td><button class="btn btn-primary btn-sm" onclick="saveUserPassword(${idx})">حفظ</button></td>
+      </tr>
+    `).join("");
+    document.getElementById("users-modal").classList.remove("hidden");
+  }
+
+  function closeUsersModal() {
+    document.getElementById("users-modal").classList.add("hidden");
+  }
+
+  function saveUserPassword(idx) {
+    const newPwd = document.getElementById(`pwd-input-${idx}`).value.trim();
+    if (!newPwd) return alert("يرجى إدخال كلمة مرور صالحة");
+    users[idx].password = newPwd;
+    localStorage.setItem("delta_users_v1", JSON.stringify(users));
+    populateQuickUsers();
+    alert(`تم تحديث كلمة المرور للمستخدم (${users[idx].username}) بنجاح`);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+</script>
+</body>
+</html>
